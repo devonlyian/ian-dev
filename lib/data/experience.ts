@@ -9,7 +9,7 @@ export const experiences: Experience[] = [
     status: "Team",
     translationKey: "nooook-studio",
     summary:
-      "Working on the ReadingGarden Kotlin migration as a team project and building a dog and cat care management app, preserving existing app contracts while rebuilding backend systems with Spring Boot, PostgreSQL, deployment automation, and production operations.",
+      "Migrated the ReadingGarden app backend from Python/Django to Kotlin/Spring Boot and moved the entire infrastructure from AWS EC2 to Oracle Cloud A1. Joined the dog and cat care management app from the planning stage and own its backend (currently in planning).",
     stack: ["Kotlin", "Spring Boot", "PostgreSQL", "Docker", "GitHub Actions", "Oracle Cloud A1"],
   },
   {
@@ -20,7 +20,7 @@ export const experiences: Experience[] = [
     status: "Company",
     translationKey: "nailtoctoc",
     summary:
-      "Designed and implemented seven microservices, built AWS EKS Kubernetes infrastructure, optimized PostgreSQL read performance, established ArgoCD GitOps Blue-Green deployment, and implemented RabbitMQ-based async messaging.",
+      "Designed the initial backend and infrastructure architecture and built the entire AWS EKS Kubernetes infrastructure single-handedly (ArgoCD GitOps Blue-Green, Terraform IaC). Contributed broadly across all seven microservices, supporting stable operations and quality across the platform.",
     stack: ["Kotlin", "Spring Boot 3", "PostgreSQL", "Redis", "RabbitMQ", "AWS EKS", "Terraform", "ArgoCD"],
   },
   {
@@ -31,7 +31,7 @@ export const experiences: Experience[] = [
     status: "Company",
     translationKey: "mining5000",
     summary:
-      "Designed and implemented backend APIs for three client projects, reduced accounting data processing time with Clova OCR and OpenAI API, built Pinecone-based collaboration recommendations, and deployed RPA solutions for repetitive work.",
+      "Single-handedly drove three client projects end to end — from on-site sales meetings and initial PoC to requirement design and development. Delivered Clova OCR/OpenAI data processing, Pinecone-based collaboration recommendations, and RPA automation.",
     stack: ["Kotlin", "Spring Boot 3", "MySQL", "OpenAI API", "Pinecone", "Clova OCR", "Brity RPA"],
   },
   {
@@ -42,7 +42,7 @@ export const experiences: Experience[] = [
     status: "Team",
     translationKey: "arffy",
     summary:
-      "Worked on the Arffy team project, designing and implementing the backend for a vintage lighting store, operating the live service for nine months, solving order concurrency issues with pessimistic locking, encrypting personal data with JPA Converter, and integrating JWT, Kakao OAuth, and PortOne payments.",
+      "On the Arffy team project, built the backend for a vintage lighting store. As one of two backend developers, I owned all user-facing APIs — order concurrency control with pessimistic locking, personal-data encryption via JPA Converter, JWT/Kakao OAuth, and PortOne payments — and operated the live service for nine months.",
     stack: ["Kotlin", "Spring Boot 2", "MySQL", "AWS EC2", "AWS S3", "Docker", "PortOne"],
   },
 ];

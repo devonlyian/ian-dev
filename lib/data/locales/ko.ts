@@ -62,6 +62,7 @@ export const koText: LanguageText = {
       highlights: {
         "readinggarden-kotlin-backend": [
           "**레거시 마이그레이션**: Django 기반 API를 Kotlin/Spring Boot로 재구현하며 기존 앱 계약 유지",
+          "**트러블슈팅**: Kotlin 재구현 후 Django의 snake_case 응답 envelope가 어긋나 앱 호환성이 깨짐 → 레거시 응답 스냅샷을 contract fixture로 고정하고 CI에서 자동 비교 → 마이그레이션 동안 응답 계약이 깨지지 않도록 보장",
           "**도메인 모듈화**: auth, book, garden, memo, push, scheduler, app 도메인으로 패키지 구조 분리",
           "**API 호환성**: legacy response envelope, snake_case 필드, JWT 인증 흐름, 이미지 업로드/조회 경로 호환성 검증",
           "**DB 마이그레이션**: PostgreSQL + Flyway 기반 스키마 관리, Hibernate validate로 운영 스키마 안정성 확보",
@@ -71,6 +72,7 @@ export const koText: LanguageText = {
         ],
         "nailtoctoc-backend": [
           "**MSA 아키텍처**: 7개 마이크로서비스를 도메인 기반으로 분리 (Gateway, User, Product, Order, Payment, Admin, Worker)",
+          "**트러블슈팅**: 주문 급증 시 읽기 쿼리가 쓰기 트랜잭션과 경합해 응답 지연 발생 → PostgreSQL Read/Write Replica 분리와 읽기 라우팅 적용 → 읽기 부하 분산으로 조회 지연 완화",
           "**API Gateway**: Spring Cloud Gateway 기반 인증/인가, 라우팅, 로드밸런싱 처리",
           "**인프라 구축**: AWS EKS Kubernetes 클러스터 운영, Terraform IaC로 코드화",
           "**CI/CD**: ArgoCD GitOps Blue-Green 배포, 무중단 배포 및 자동 롤백",
@@ -86,6 +88,7 @@ export const koText: LanguageText = {
         ],
         arffy: [
           "**팀 프로젝트**: 빈티지 조명 스토어 백엔드 개발 및 2023.12 ~ 2024.08 (9개월) 운영",
+          "**트러블슈팅**: 동시 주문 시 재고가 음수로 차감되고 결제가 중복 생성됨 → 재고 차감 구간에 비관적 락과 결제 멱등 키 도입 → 동시 주문에서 재고 오차와 중복 결제 방지",
           "**동시성 제어**: 비관적 락 적용으로 재고 차감 및 결제 중복 방지",
           "**보안**: JPA Converter 활용 개인정보 암호화 저장",
           "**인증**: JWT 토큰 인증 + OAuth 2.0 카카오 소셜 로그인",
@@ -128,13 +131,13 @@ export const koText: LanguageText = {
     },
     experiences: {
       "nooook-studio":
-        "NooooK Studio 팀 프로젝트로 독서가든 Kotlin 마이그레이션과 반려견·반려묘 관리 앱을 만들고 있으며, 기존 앱 계약을 유지하면서 Spring Boot, PostgreSQL, 배포 자동화, 운영 검증 흐름을 구축했습니다.",
+        "독서가든 앱의 백엔드를 Python(Django)에서 Kotlin/Spring Boot로 마이그레이션하고, 인프라를 AWS EC2에서 Oracle Cloud A1으로 통째로 이전했습니다. 반려견·반려묘 관리 앱은 기획 단계부터 참여하며 백엔드를 담당하고 있습니다(현재 기획 단계).",
       nailtoctoc:
-        "7개 마이크로서비스 설계와 구현, AWS EKS Kubernetes 인프라 구축, PostgreSQL Read/Write Replica 분리, ArgoCD GitOps Blue-Green 배포, RabbitMQ 기반 비동기 처리를 담당했습니다.",
+        "초기 백엔드·인프라 아키텍처를 설계하고 AWS EKS 기반 인프라를 전부 직접 구축했습니다(ArgoCD GitOps Blue-Green, Terraform IaC). 7개 마이크로서비스 전반에 폭넓게 기여하며 안정적인 운영과 품질을 함께 담당했습니다.",
       mining5000:
-        "3개 고객사 프로젝트의 백엔드 API를 설계하고 구현했으며, Clova OCR과 OpenAI API 기반 데이터 처리, Pinecone 협업 추천, RPA 자동화 솔루션을 납품했습니다.",
+        "3개 고객사 프로젝트를 영업 현장 미팅부터 초기 PoC, 과제 설계, 개발까지 단독으로 수행했습니다. Clova OCR·OpenAI 기반 데이터 처리, Pinecone 협업 추천, RPA 자동화 솔루션을 납품했습니다.",
       arffy:
-        "Arffy 팀 프로젝트에서 빈티지 조명 스토어 백엔드를 설계하고 9개월간 운영했으며, 비관적 락, 개인정보 암호화, JWT/Kakao OAuth, 포트원 결제를 구현했습니다.",
+        "Arffy 팀 프로젝트에서 빈티지 조명 스토어 백엔드를 개발했습니다. 백엔드 2인 중 유저향 API 전체를 담당해 비관적 락 동시성 제어, 개인정보 암호화, JWT/Kakao OAuth, 포트원 결제를 구현했고 9개월간 운영했습니다.",
     },
     services: {
       "Backend API Development":
