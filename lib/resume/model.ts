@@ -8,6 +8,15 @@ function stripMarkdownStrong(value: string) {
   return value.replaceAll("**", "");
 }
 
+const employmentTypeLabels: Record<ResumeLanguage, Record<string, string>> = {
+  ko: { Company: "정규직", Team: "팀 프로젝트" },
+  en: { Company: "Full-time", Team: "Team Project" },
+};
+
+function resolveEmploymentType(status: string, language: ResumeLanguage) {
+  return employmentTypeLabels[language][status] ?? status;
+}
+
 function resolveProjectDescription(slug: ProjectSlug, language: ResumeLanguage, fallback: string) {
   if (language === "ko") {
     return languageText.ko.projects.descriptions[slug] ?? fallback;
@@ -54,7 +63,6 @@ export function buildResumeDocument(language: ResumeLanguage): ResumeDocument {
       { label: "Email", value: portfolio.owner.email, href: `mailto:${portfolio.owner.email}` },
       { label: "GitHub", value: portfolio.owner.github.replace("https://", ""), href: portfolio.owner.github },
       { label: "Website", value: portfolio.owner.siteUrl.replace("https://", ""), href: portfolio.owner.siteUrl },
-      { label: "Location", value: portfolio.owner.location },
     ],
     skills: resumeLanguage.skillGroups,
     experiences: experiences.map((experience) => ({
@@ -62,6 +70,7 @@ export function buildResumeDocument(language: ResumeLanguage): ResumeDocument {
       title: experience.title,
       company: experience.company,
       location: experience.location,
+      employmentType: resolveEmploymentType(experience.status, language),
       summary:
         language === "ko"
           ? languageText.ko.experiences[experience.translationKey] ?? experience.summary
@@ -69,5 +78,8 @@ export function buildResumeDocument(language: ResumeLanguage): ResumeDocument {
       stack: experience.stack,
     })),
     projects: selectedProjects,
+    education: resumeLanguage.education,
+    activities: resumeLanguage.activities,
+    timeline: resumeLanguage.timeline,
   };
 }

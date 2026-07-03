@@ -30,8 +30,8 @@ describe("resume model", () => {
 
     expect(ko.summary.length).toBeGreaterThan(0);
     expect(en.summary.length).toBeGreaterThan(0);
-    expect(ko.contact.map((item) => item.label)).toEqual(["Email", "GitHub", "Website", "Location"]);
-    expect(en.contact.map((item) => item.label)).toEqual(["Email", "GitHub", "Website", "Location"]);
+    expect(ko.contact.map((item) => item.label)).toEqual(["Email", "GitHub", "Website"]);
+    expect(en.contact.map((item) => item.label)).toEqual(["Email", "GitHub", "Website"]);
     expect(ko.skills.length).toBeGreaterThan(2);
     expect(en.skills.length).toBeGreaterThan(2);
     expect(ko.experiences.length).toBeGreaterThan(0);
@@ -42,16 +42,23 @@ describe("resume model", () => {
       "ReadingGarden Kotlin Migration Backend",
       "NailTocToc MSA Backend",
       "NailTocToc Kiosk",
+      "AMP Collaboration Recommendation System",
+      "Accounting Commission System",
       "Arffy",
     ]);
     expect(ko.skills.find((group) => group.title === "Infra")?.items).toContain("AWS");
     expect(ko.skills.find((group) => group.title === "Infra")?.items).toContain("Oracle Cloud");
     expect(ko.skills.find((group) => group.title === "Infra")?.items).not.toContain("AWS EKS");
-    expect(ko.skills.find((group) => group.title === "AI")?.items).toEqual(["Codex", "Claude Code", "Harness Engineering"]);
+    expect(ko.skills.find((group) => group.title === "Productivity")?.items).toEqual(["Codex", "Claude Code"]);
+    expect(ko.skills.find((group) => group.title === "AI")).toBeUndefined();
     expect(ko.experiences.find((experience) => experience.company === "Arffy")?.summary).toContain("팀 프로젝트");
     expect(en.experiences.find((experience) => experience.company === "Arffy")?.summary).toContain("team project");
     expect(ko.projects.find((project) => project.title === "Arffy")?.description).toContain("팀 프로젝트");
     expect(en.projects.find((project) => project.title === "Arffy")?.description).toContain("Team project");
+    expect(ko.experiences.find((experience) => experience.company === "NailTocToc")?.employmentType).toBe("정규직");
+    expect(ko.experiences.find((experience) => experience.company === "Arffy")?.employmentType).toBe("팀 프로젝트");
+    expect(en.experiences.find((experience) => experience.company === "NailTocToc")?.employmentType).toBe("Full-time");
+    expect(en.experiences.find((experience) => experience.company === "Arffy")?.employmentType).toBe("Team Project");
   });
 
   it("keeps selected resume projects backed by portfolio projects", () => {

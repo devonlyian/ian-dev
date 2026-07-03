@@ -102,6 +102,7 @@ async function writePdfFiles(port: number) {
         path: path.join(outputDir, `${resume.filenameBase}.pdf`),
         format: "A4",
         printBackground: true,
+        preferCSSPageSize: true,
       });
     }
   } finally {

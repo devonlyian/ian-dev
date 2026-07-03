@@ -39,6 +39,7 @@ export const projects = [
     liveUrl: "https://apps.apple.com/kr/app/%EB%8F%85%EC%84%9C%EA%B0%80%EB%93%A0/id6762419765",
     highlights: [
     "**Legacy Migration**: Reimplemented Django-based APIs in Kotlin/Spring Boot while preserving the existing app contract",
+    "**Troubleshooting**: Django snake_case response envelopes broke app compatibility after the Kotlin rewrite — pinned legacy response snapshots as contract fixtures and auto-compared them in CI so response contracts stayed intact through the migration",
     "**Domain Modularization**: Split package structure into auth, book, garden, memo, push, scheduler, and app domains",
     "**API Compatibility**: Verified compatibility for legacy response envelopes, snake_case fields, JWT authentication flow, and image upload/retrieval paths",
     "**DB Migration**: Managed schema changes with PostgreSQL + Flyway and secured production schema stability with Hibernate validate",
@@ -103,6 +104,7 @@ export const projects = [
     liveUrl: "https://apps.apple.com/kr/app/%EB%84%A4%EC%9D%BC%ED%86%A1%ED%86%A1/id6746323705",
     highlights: [
     "**MSA Architecture**: Domain-based separation into 7 microservices (Gateway, User, Product, Order, Payment, Admin, Worker)",
+    "**Troubleshooting**: read queries contended with write transactions under order spikes and raised latency — split PostgreSQL into read/write replicas and routed reads accordingly to distribute the read load",
     "**API Gateway**: Authentication/authorization, routing, load balancing via Spring Cloud Gateway",
     "**Infrastructure**: AWS EKS Kubernetes cluster operation, codified with Terraform IaC",
     "**CI/CD**: ArgoCD GitOps Blue-Green deployment with zero-downtime and automatic rollback",
@@ -180,6 +182,7 @@ export const projects = [
     githubUrl: "https://github.com/devonlyian/store",
     highlights: [
     "**Team Project**: Backend development for a live vintage lighting store operated for 9 months (2023.12 ~ 2024.08)",
+    "**Troubleshooting**: concurrent orders deducted stock into negatives and created duplicate payments — applied pessimistic locking on the stock-deduction path plus a payment idempotency key to prevent negative stock and duplicate charges under concurrent orders",
     "**Concurrency Control**: Pessimistic locking for inventory deduction and payment duplication prevention",
     "**Security**: Encrypted personal information storage using JPA Converter",
     "**Authentication**: JWT token auth + OAuth 2.0 Kakao social login",
