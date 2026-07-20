@@ -2,6 +2,45 @@ import type { ProjectContent } from "./types";
 
 export const projects = [
   {
+    slug: "ax-talent-war-musinsa",
+    title: "AX 인재전쟁 2026 — MUSINSA",
+    eyebrow: "Finalist / AI Problem Solver",
+    year: "2026",
+    category: "AI Hackathon",
+    tagline:
+      "Selected as one of 60 finalists from 5,341 participants and built Icon Spread Radar at the MUSINSA track's offline final",
+    featured: true,
+    tags: ["Python 3", "Codex", "Grok", "AI Harness", "JSON", "Rule Engine"],
+    links: [
+      {
+        label: "Official Event",
+        url: "https://hackathon.jocodingax.ai/",
+      },
+    ],
+    highlights: [
+      "**Finalist Selection**: Selected as one of 60 finalists from 5,341 participants and competed in the MUSINSA track's offline final",
+      "**Preliminary Project**: Built a Codex plugin that compares product registration data with test reports and routes ambiguous cases to human review",
+      "**Final Challenge**: Defined an emerging fashion signal as repeated reinterpretations of the same item-style pair across multiple accounts",
+      "**Core Prototype**: Built Icon Spread Radar to present design-review candidates, source evidence, and hold reasons to fashion MDs",
+      "**Evidence Boundary**: Kept manually sampled public X posts separate from synthetic fallback fixtures and attached source URLs and timestamps",
+      "**Deterministic Verification**: Implemented the runtime decision path with the Python standard library and verified normal and failure cases without an LLM call",
+    ],
+    screenshots: [
+      {
+        label: "AX Talent War 2026 Offline Final",
+        src: "/projects/ax-talent-war-musinsa/final-participation.jpg",
+        alt: "Ian Kim's desk at the AX Talent War 2026 MUSINSA track offline final",
+        width: 1280,
+        height: 960,
+      },
+    ],
+    results: [
+      { value: "5,341", label: "Total participants" },
+      { value: "60", label: "Finalists" },
+      { value: "MUSINSA", label: "Final track" },
+    ],
+  },
+  {
     slug: "readinggarden-kotlin-backend",
     title: "ReadingGarden Kotlin Migration Backend",
     eyebrow: "Backend Developer / DevOps",

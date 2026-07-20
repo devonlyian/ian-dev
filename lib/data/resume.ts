@@ -52,6 +52,12 @@ export const resumeLanguages = {
     ],
     activities: [
       {
+        title: "AX 인재전쟁 2026 · 무신사 트랙 본선",
+        detail: "전체 참가자 5,341명 중 최종 60인 선발 · 무신사 트랙 오프라인 본선에서 Icon Spread Radar 설계·구현",
+        period: "2026.07",
+        link: "https://hackathon.jocodingax.ai/",
+      },
+      {
         title: "2021 세계 AI 로봇 카레이스",
         detail: "카메라 영상처리부 담당 · 대회 참가 및 논문 작성",
         period: "2021",
@@ -73,6 +79,7 @@ export const resumeLanguages = {
       { period: "2024.08–25.02", label: "Mining5000 · 주임" },
       { period: "2025.02–12", label: "NailTocToc · 대리" },
       { period: "2026.03–현재", label: "NooooK · 팀" },
+      { period: "2026.07", label: "AX 인재전쟁 · 무신사 트랙 본선" },
     ],
   },
   en: {
@@ -106,6 +113,12 @@ export const resumeLanguages = {
     ],
     activities: [
       {
+        title: "AX Talent War 2026 · MUSINSA Track Final",
+        detail: "Selected as one of 60 finalists from 5,341 participants · designed and built Icon Spread Radar at the offline final",
+        period: "2026.07",
+        link: "https://hackathon.jocodingax.ai/",
+      },
+      {
         title: "2021 World AI Robot Car Race",
         detail: "Camera image-processing module · competed and co-authored a paper",
         period: "2021",
@@ -127,11 +140,13 @@ export const resumeLanguages = {
       { period: "2024.08–25.02", label: "Mining5000 · Associate" },
       { period: "2025.02–12", label: "NailTocToc · Asst. Mgr" },
       { period: "2026.03–now", label: "NooooK · team" },
+      { period: "2026.07", label: "AX Talent War · MUSINSA final" },
     ],
   },
 } as const satisfies Record<ResumeLanguage, ResumeLanguageData>;
 
 export const resumeProjectSlugs = [
+  "ax-talent-war-musinsa",
   "readinggarden-kotlin-backend",
   "nailtoctoc-backend",
   "nailtoctoc-kiosk",

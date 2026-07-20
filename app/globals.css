@@ -39,16 +39,31 @@ body {
   color: var(--foreground);
 }
 
-@media (pointer: fine) and (min-width: 768px) {
-  body,
-  body * {
-    cursor: none !important;
-  }
+html[lang="ko"] body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.project-title {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+html[lang="ko"] .project-tagline {
+  font-family: var(--font-noto), Arial, sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
 }
 
 ::selection {
@@ -68,24 +83,18 @@ a {
 }
 
 .hero-name {
-  font-size: clamp(5.9rem, 11.8vw, 11rem);
-  line-height: 0.76;
+  font-size: clamp(3.75rem, 8.2vw, 8.25rem);
+  line-height: 0.82;
   letter-spacing: -0.05em;
   font-weight: 900;
 }
 
 @media (max-width: 767px) {
   .hero-name {
-    font-size: clamp(2.55rem, 10.8vw, 4.25rem);
+    font-size: clamp(2.45rem, 10.3vw, 3.5rem);
     line-height: 0.9;
     letter-spacing: -0.045em;
   }
-}
-
-.hero-name-outline {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--foreground);
-  text-stroke: 2px var(--foreground);
 }
 
 .hero-subline {
@@ -163,6 +172,11 @@ a {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .animate-tech-marquee {
+    animation: none !important;
+    transform: none !important;
   }
 }
 

@@ -23,8 +23,29 @@ describe("portfolio data contract", () => {
   });
 
   it("finds featured projects for the home section", () => {
-    expect(getFeaturedProjects()).toHaveLength(4);
+    expect(getFeaturedProjects()).toHaveLength(5);
     expect(getFeaturedProjects().every((project) => project.featured)).toBe(true);
+  });
+
+  it("records the AX Talent War finalist result without presenting it as an award", () => {
+    const project = getProjectBySlug("ax-talent-war-musinsa");
+
+    expect(project?.title).toBe("AX 인재전쟁 2026 — MUSINSA");
+    expect(project?.tagline).toContain("60 finalists from 5,341 participants");
+    expect(project?.results).toEqual([
+      { value: "5,341", label: "Total participants" },
+      { value: "60", label: "Finalists" },
+      { value: "MUSINSA", label: "Final track" },
+    ]);
+    expect(project?.screenshots).toEqual([
+      {
+        label: "AX Talent War 2026 Offline Final",
+        src: "/projects/ax-talent-war-musinsa/final-participation.jpg",
+        alt: "Ian Kim's desk at the AX Talent War 2026 MUSINSA track offline final",
+        width: 1280,
+        height: 960,
+      },
+    ]);
   });
 
   it("returns project detail data by slug", () => {
@@ -36,12 +57,12 @@ describe("portfolio data contract", () => {
 
   it("keeps project order aligned with the main portfolio content", () => {
     expect(projects.map((project) => project.slug).slice(0, 6)).toEqual([
+      "ax-talent-war-musinsa",
       "readinggarden-kotlin-backend",
       "nailtoctoc-backend",
       "nailtoctoc-kiosk",
       "arffy",
       "gokkan",
-      "onde",
     ]);
   });
 

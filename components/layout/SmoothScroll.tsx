@@ -5,27 +5,43 @@ import Lenis from "lenis";
 
 export function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    const lenis = new Lenis({
-      duration: 1.05,
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-    });
-
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lenis: Lenis | null = null;
     let frame = 0;
+
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      lenis?.destroy();
+      lenis = null;
+    };
+
     const raf = (time: number) => {
-      lenis.raf(time);
+      lenis?.raf(time);
       frame = requestAnimationFrame(raf);
     };
 
-    frame = requestAnimationFrame(raf);
+    const syncMotionPreference = () => {
+      if (reducedMotion.matches) {
+        stop();
+        return;
+      }
+
+      if (!lenis) {
+        lenis = new Lenis({
+          duration: 1.05,
+          smoothWheel: true,
+          wheelMultiplier: 0.9,
+        });
+        frame = requestAnimationFrame(raf);
+      }
+    };
+
+    reducedMotion.addEventListener("change", syncMotionPreference);
+    syncMotionPreference();
 
     return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
+      reducedMotion.removeEventListener("change", syncMotionPreference);
+      stop();
     };
   }, []);
 

@@ -32,6 +32,8 @@ export const koText: LanguageText = {
           "백엔드, 제품, 마이그레이션, 인프라 작업을 더 넓게 모아둔 아카이브입니다. 각 항목은 간결한 케이스 스터디 페이지로 연결됩니다.",
       },
       taglines: {
+        "ax-talent-war-musinsa":
+          "전체 참가자 5,341명 가운데 본선 진출자 60인에 선발되어 무신사 트랙 오프라인 본선에서 Icon Spread Radar를 구현한 AI 해커톤 프로젝트",
         "readinggarden-kotlin-backend":
           "기존 Flutter 독서 기록 앱의 Django 백엔드를 Kotlin/Spring Boot로 전환한 레거시 호환 마이그레이션 프로젝트",
         "nailtoctoc-backend": "네일 프린팅 서비스를 위한 MSA 기반 백엔드 플랫폼.",
@@ -44,6 +46,8 @@ export const koText: LanguageText = {
         "accounting-commission": "여행사 송객수수료 계산과 수령증 작성, 매칭 결과 작성을 자동화한 시스템.",
       },
       descriptions: {
+        "ax-talent-war-musinsa":
+          "AX 인재전쟁 2026에서 전체 참가자 5,341명 가운데 본선 진출자 60인에 선발되어 무신사 트랙 오프라인 본선에 참가했습니다. 예선에서는 상품 등록 컴플라이언스 플러그인을, 본선에서는 MD의 시안 검토를 돕는 Icon Spread Radar를 구현했습니다.",
         "readinggarden-kotlin-backend":
           "기존 Flutter 독서 기록 앱의 Django 백엔드를 Kotlin/Spring Boot로 전환한 레거시 호환 마이그레이션 프로젝트",
         "nailtoctoc-backend":
@@ -60,6 +64,14 @@ export const koText: LanguageText = {
           "여행사의 송객수수료 계산과 수령증 작성 및 매칭 결과 작성 과정을 자동화하여 회계법인의 기장 업무를 지원하는 시스템",
       },
       highlights: {
+        "ax-talent-war-musinsa": [
+          "**본선 진출**: 전체 참가자 5,341명 가운데 최종 60인으로 선발되어 무신사 트랙 오프라인 본선 참가",
+          "**예선 과제**: 상품 등록값과 시험성적서를 대조하고, 정보가 모호하면 사람 검토로 전환하는 Codex 플러그인 구현",
+          "**본선 문제 정의**: 떠오르는 패션 신호를 동일한 대상·스타일 조합이 여러 계정에서 각자의 방식으로 재해석되는 패턴으로 정의",
+          "**핵심 구현**: MD에게 시안 검토 후보, 근거 게시물, 보류 사유를 제시하는 Icon Spread Radar 구현",
+          "**근거 범위**: X 공개 게시물 수동 표본과 합성 fallback fixture를 구분하고 후보 근거에 원문 URL과 시각 기록",
+          "**결정론적 검증**: 런타임 LLM 호출 없이 Python 표준 라이브러리로 판정하고 정상·실패 사례를 재현",
+        ],
         "readinggarden-kotlin-backend": [
           "**레거시 마이그레이션**: Django 기반 API를 Kotlin/Spring Boot로 재구현하며 기존 앱 계약 유지",
           "**트러블슈팅**: Kotlin 재구현 후 Django의 snake_case 응답 envelope가 어긋나 앱 호환성이 깨짐 → 레거시 응답 스냅샷을 contract fixture로 고정하고 CI에서 자동 비교 → 마이그레이션 동안 응답 계약이 깨지지 않도록 보장",
