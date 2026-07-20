@@ -16,6 +16,10 @@ export const projects = [
         label: "Official Event",
         url: "https://hackathon.jocodingax.ai/",
       },
+      {
+        label: "Preliminary Repository",
+        url: "https://github.com/devonlyian/aihackathon-musinsa-preliminary",
+      },
     ],
     highlights: [
       "**Finalist Selection**: Selected as one of 60 finalists from 5,341 participants and competed in the MUSINSA track's offline final",
