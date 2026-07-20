@@ -32,6 +32,10 @@ describe("portfolio data contract", () => {
 
     expect(project?.title).toBe("AX 인재전쟁 2026 — MUSINSA");
     expect(project?.tagline).toContain("60 finalists from 5,341 participants");
+    expect(project?.links).toContainEqual({
+      label: "Preliminary Repository",
+      url: "https://github.com/devonlyian/aihackathon-musinsa-preliminary",
+    });
     expect(project?.results).toEqual([
       { value: "5,341", label: "Total participants" },
       { value: "60", label: "Finalists" },
