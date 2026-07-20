@@ -39,6 +39,7 @@ describe("resume model", () => {
     expect(ko.projects.map((project) => project.title)).toContain("ReadingGarden Kotlin Migration Backend");
     expect(en.projects.map((project) => project.title)).toContain("ReadingGarden Kotlin Migration Backend");
     expect(ko.projects.map((project) => project.title)).toEqual([
+      "AX 인재전쟁 2026 — MUSINSA",
       "ReadingGarden Kotlin Migration Backend",
       "NailTocToc MSA Backend",
       "NailTocToc Kiosk",
@@ -46,6 +47,11 @@ describe("resume model", () => {
       "Accounting Commission System",
       "Arffy",
     ]);
+    expect(ko.activities[0]).toMatchObject({
+      title: "AX 인재전쟁 2026 · 무신사 트랙 본선",
+      period: "2026.07",
+    });
+    expect(ko.activities[0]?.detail).toContain("5,341명 중 최종 60인");
     expect(ko.skills.find((group) => group.title === "Infra")?.items).toContain("AWS");
     expect(ko.skills.find((group) => group.title === "Infra")?.items).toContain("Oracle Cloud");
     expect(ko.skills.find((group) => group.title === "Infra")?.items).not.toContain("AWS EKS");

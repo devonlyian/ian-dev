@@ -37,19 +37,19 @@ export function ProjectHighlights({ slug, highlights }: ProjectHighlightsProps) 
   const localizedHighlights = text.projects.highlights[slug] ?? highlights;
 
   return (
-    <div className="grid gap-4">
+    <ol className="border-t border-border">
       {localizedHighlights.map((highlight) => {
         const parsed = parseHighlight(highlight);
 
         return (
-          <div key={highlight} className="rounded-2xl border border-border bg-background/60 p-5">
+          <li key={highlight} className="grid gap-3 border-b border-border py-6 md:grid-cols-[0.34fr_1fr] md:gap-8 md:py-8">
             {parsed.label ? (
-              <p className="mb-2 text-sm font-black uppercase tracking-widest text-brand">{parsed.label}</p>
+              <p className="text-sm font-black uppercase tracking-widest text-brand">{parsed.label}</p>
             ) : null}
             <p className="text-lg font-medium leading-relaxed text-muted-foreground">{parsed.body}</p>
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ol>
   );
 }

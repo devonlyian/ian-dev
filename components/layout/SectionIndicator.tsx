@@ -6,7 +6,8 @@ import { navigationSections, type SectionId } from "@/lib/portfolio-data";
 
 function scrollToSection(id: string) {
   const element = document.getElementById(id);
-  element?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  element?.scrollIntoView({ behavior, block: "start" });
 }
 
 export function SectionIndicator() {
@@ -50,31 +51,31 @@ export function SectionIndicator() {
           const isActive = activeId === section.id;
 
           return (
-          <button
-            key={section.id}
-            type="button"
-            aria-current={isActive ? "true" : undefined}
-            aria-label={`Go to ${section.label}`}
-            className="group relative flex h-5 w-5 items-center justify-center"
-            onClick={() => scrollToSection(section.id)}
-            data-cursor="link"
-          >
-            <span
-              className={`rounded-full transition-all group-hover:h-3 group-hover:w-3 group-hover:bg-brand ${
-                isActive ? "h-3 w-3 bg-brand" : "h-1.5 w-1.5 bg-muted-foreground"
-              }`}
-            />
-            <span className="pointer-events-none absolute right-7 rounded bg-foreground px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-background opacity-0 transition-opacity group-hover:opacity-100">
-              {section.label}
-            </span>
-          </button>
+            <button
+              key={section.id}
+              type="button"
+              aria-current={isActive ? "true" : undefined}
+              aria-label={`Go to ${section.label}`}
+              className="group relative flex h-5 w-5 items-center justify-center"
+              onClick={() => scrollToSection(section.id)}
+              data-cursor="link"
+            >
+              <span
+                className={`h-3 w-3 origin-center rounded-full transition-[transform,background-color] duration-200 ease-out group-hover:scale-100 group-hover:bg-brand ${
+                  isActive ? "scale-100 bg-brand" : "scale-50 bg-muted-foreground"
+                }`}
+              />
+              <span className="pointer-events-none absolute right-7 rounded bg-foreground px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-background opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100">
+                {section.label}
+              </span>
+            </button>
           );
         })}
       </div>
       <button
         type="button"
         aria-label="Back to top"
-        className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card/60 text-muted-foreground backdrop-blur-md transition-colors hover:border-brand hover:text-brand"
+        className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card/60 text-muted-foreground backdrop-blur-md transition-colors duration-200 ease-out hover:border-brand hover:text-brand"
         onClick={() => scrollToSection("hero")}
         data-cursor="link"
       >

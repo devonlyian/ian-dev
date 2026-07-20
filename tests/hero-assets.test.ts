@@ -14,4 +14,5 @@ describe("hero assets", () => {
     expect(heroSource).toContain("/hero-hands.png");
     expect(heroSource).toContain("/hero-hands-dark.png");
   });
+
 });

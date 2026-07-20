@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Projects } from "@/components/sections/Projects";
 import { LanguageProvider } from "@/contexts/LanguageContext";
@@ -12,25 +12,33 @@ describe("Projects section", () => {
       </LanguageProvider>,
     );
 
+    const hackathonButton = screen.getByRole("button", {
+      name: /AX 인재전쟁 2026 — MUSINSA/i,
+    });
     const readingGardenButton = screen.getByRole("button", {
       name: /ReadingGarden Kotlin Migration Backend/i,
     });
-    const nailTocTocButton = screen.getByRole("button", {
-      name: /NailTocToc MSA Backend/i,
-    });
 
-    expect(readingGardenButton.getAttribute("aria-expanded")).toBe("true");
-    expect(nailTocTocButton.getAttribute("aria-expanded")).toBe("false");
+    expect(hackathonButton.getAttribute("aria-expanded")).toBe("true");
+    expect(readingGardenButton.getAttribute("aria-expanded")).toBe("false");
 
-    fireEvent.click(nailTocTocButton);
+    fireEvent.mouseEnter(readingGardenButton);
 
     expect(readingGardenButton.getAttribute("aria-expanded")).toBe("false");
-    expect(nailTocTocButton.getAttribute("aria-expanded")).toBe("true");
+
+    fireEvent.click(readingGardenButton);
+
+    expect(hackathonButton.getAttribute("aria-expanded")).toBe("false");
+    expect(readingGardenButton.getAttribute("aria-expanded")).toBe("true");
+    const closedPanel = document.getElementById(hackathonButton.getAttribute("aria-controls") ?? "");
+    const openPanel = document.getElementById(readingGardenButton.getAttribute("aria-controls") ?? "");
+
     expect(
-      screen.queryByRole("link", {
-        name: /ReadingGarden Kotlin Migration Backend/i,
-      }),
-    ).toBeNull();
+      closedPanel?.getAttribute("aria-hidden"),
+    ).toBe("true");
+    expect(closedPanel?.hasAttribute("inert")).toBe(true);
+    expect(within(closedPanel as HTMLElement).queryByRole("link", { name: "Case Study" })).toBeNull();
+    expect(within(openPanel as HTMLElement).getByRole("link", { name: "Case Study" })).toBeTruthy();
   });
 
   it("keeps case study links as the explicit route to project details", () => {
@@ -41,7 +49,7 @@ describe("Projects section", () => {
     );
 
     expect(screen.getAllByRole("link", { name: /Case Study/i })[0]?.getAttribute("href")).toBe(
-      "/projects/readinggarden-kotlin-backend",
+      "/projects/ax-talent-war-musinsa",
     );
   });
 

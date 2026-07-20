@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MenuOverlay } from "./MenuOverlay";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { portfolio } from "@/lib/portfolio-data";
@@ -11,6 +11,7 @@ import { portfolio } from "@/lib/portfolio-data";
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [theme, setTheme] = useState<"dark" | "light">("light");
   const { language, toggleLanguage, text } = useLanguage();
   const isProjectDetail = pathname.startsWith("/projects/");
@@ -114,8 +115,10 @@ export function SiteHeader() {
               {languageButton}
               {themeButton}
               <button
+                ref={menuButtonRef}
                 type="button"
                 aria-label="Open menu"
+                aria-controls="navigation-menu"
                 aria-expanded={menuOpen}
                 className="group flex min-h-10 items-center gap-3 text-foreground"
                 onClick={() => setMenuOpen(true)}
@@ -129,7 +132,9 @@ export function SiteHeader() {
           </>
         )}
       </header>
-      {!isProjectDetail ? <MenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} /> : null}
+      {!isProjectDetail ? (
+        <MenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} returnFocusRef={menuButtonRef} />
+      ) : null}
     </>
   );
 }
