@@ -11,8 +11,7 @@ export function Projects() {
   const { text } = useLanguage();
   const defaultSlug = featuredProjects[0]?.slug ?? "";
   const [selectedSlug, setSelectedSlug] = useState(defaultSlug);
-  const [hoverSlug, setHoverSlug] = useState("");
-  const activeSlug = hoverSlug || selectedSlug || defaultSlug;
+  const activeSlug = selectedSlug || defaultSlug;
 
   return (
     <section id="projects" className="overflow-hidden px-6 py-16 md:px-12 md:py-24 lg:px-20">
@@ -29,12 +28,10 @@ export function Projects() {
             <article
               key={project.slug}
               className="border-b border-border"
-              onMouseEnter={() => setHoverSlug(project.slug)}
-              onMouseLeave={() => setHoverSlug("")}
             >
               <button
                 type="button"
-                className="group grid w-full min-h-36 gap-5 py-8 text-left transition-colors hover:bg-card/30 md:min-h-44 md:grid-cols-[3.5rem_1fr_auto_auto] md:items-center md:py-16"
+                className="group grid w-full min-h-36 gap-5 py-8 text-left transition-colors duration-200 ease-out hover:bg-card/30 md:min-h-44 md:grid-cols-[3.5rem_1fr_auto_auto] md:items-center md:py-16"
                 aria-expanded={isOpen}
                 aria-controls={`project-panel-${project.slug}`}
                 onClick={() => setSelectedSlug(project.slug)}
@@ -45,7 +42,7 @@ export function Projects() {
                 </span>
                 <span>
                   <span
-                    className={`block max-w-5xl text-4xl font-black uppercase leading-[0.94] tracking-[-0.045em] transition-colors md:text-7xl ${
+                    className={`block max-w-5xl text-4xl font-black uppercase leading-[0.94] tracking-[-0.045em] transition-colors duration-200 ease-out md:text-7xl ${
                       isOpen ? "text-brand" : "text-foreground group-hover:text-brand"
                     }`}
                   >
@@ -56,19 +53,21 @@ export function Projects() {
                   {project.category.split(" ")[0]}
                 </span>
                 <span
-                  className={`flex h-14 w-14 items-center justify-center rounded-full border text-foreground transition-all ${
+                  className={`flex h-14 w-14 items-center justify-center rounded-full border text-foreground transition-[border-color,background-color,color] duration-200 ease-out ${
                     isOpen
                       ? "border-brand bg-brand text-[#0A0A0A]"
                       : "border-border group-hover:border-brand group-hover:bg-brand group-hover:text-[#0A0A0A]"
                   }`}
                 >
-                  <ChevronDown className={`h-5 w-5 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                  <ChevronDown className={`h-5 w-5 transition-transform duration-200 ease-out ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                 </span>
               </button>
 
               <div
                 id={`project-panel-${project.slug}`}
-                className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-500 ease-out ${
+                aria-hidden={!isOpen}
+                inert={!isOpen}
+                className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-out ${
                   isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                 }`}
               >
@@ -138,7 +137,7 @@ export function Projects() {
         <div className="mt-12 flex justify-center">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-bold transition-colors hover:border-brand hover:text-brand"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-bold transition-colors duration-200 ease-out hover:border-brand hover:text-brand"
             data-cursor="link"
           >
             View Full Archive

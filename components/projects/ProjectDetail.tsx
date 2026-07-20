@@ -15,6 +15,11 @@ type ProjectDetailProps = {
 
 export function ProjectDetail({ project, adjacent }: ProjectDetailProps) {
   const heroScreenshot = project.screenshots.find((screenshot) => typeof screenshot !== "string" && screenshot.src);
+  const heroIsPortrait =
+    heroScreenshot && typeof heroScreenshot !== "string" && heroScreenshot.height > heroScreenshot.width;
+  const galleryScreenshots = heroScreenshot
+    ? project.screenshots.filter((screenshot) => screenshot !== heroScreenshot)
+    : project.screenshots;
   const description = getProjectDescription(project);
   const links =
     project.links ??
@@ -27,7 +32,7 @@ export function ProjectDetail({ project, adjacent }: ProjectDetailProps) {
     <main>
       <section
         id="project-hero"
-        className="relative grid min-h-[auto] items-start gap-7 overflow-hidden px-5 pb-8 pt-20 md:min-h-screen md:grid-cols-[1fr_0.78fr] md:items-center md:gap-12 md:px-12 md:pb-16 md:pt-28 lg:px-20"
+        className="relative grid min-h-[auto] items-start gap-7 overflow-hidden px-5 pb-8 pt-20 md:min-h-[100dvh] md:grid-cols-[1fr_0.78fr] md:items-center md:gap-12 md:px-12 md:pb-16 md:pt-28 lg:px-20"
       >
         <div>
           <div className="mb-6 flex flex-wrap items-center gap-3 text-[10px] font-black uppercase tracking-[0.22em] text-brand md:mb-10 md:gap-4 md:text-[11px] md:tracking-[0.35em]">
@@ -36,10 +41,10 @@ export function ProjectDetail({ project, adjacent }: ProjectDetailProps) {
             <span>·</span>
             <span>{project.year}</span>
           </div>
-          <h1 className="text-balance text-[clamp(1.95rem,8vw,2.8rem)] font-black leading-[1.04] tracking-[-0.01em] text-foreground md:text-[clamp(5rem,8vw,8rem)] md:leading-[0.9] md:tracking-[-0.065em]">
+          <h1 className="project-title text-balance text-[clamp(1.95rem,8vw,2.8rem)] font-black leading-[1.04] tracking-[-0.01em] text-foreground md:text-[clamp(5rem,8vw,8rem)] md:leading-[0.9] md:tracking-[-0.065em]">
             {project.title}
           </h1>
-          <p className="mt-5 max-w-3xl font-serif text-lg italic leading-snug text-muted-foreground md:mt-8 md:text-3xl">
+          <p className="project-tagline mt-5 max-w-3xl font-serif text-lg italic leading-snug text-muted-foreground md:mt-8 md:text-3xl">
             <LocalizedProjectCopy slug={project.slug} fallback={project.tagline} kind="tagline" />
           </p>
           <div className="mt-7 flex flex-wrap gap-2 md:mt-10 md:gap-3">
@@ -47,7 +52,7 @@ export function ProjectDetail({ project, adjacent }: ProjectDetailProps) {
               <a
                 key={link.url}
                 href={link.url}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition-colors md:px-6 md:py-3 md:text-sm ${
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition-[color,background-color,border-color,transform] active:scale-[0.98] md:px-6 md:py-3 md:text-sm ${
                   link.label === "App Store"
                     ? "bg-brand text-[#0A0A0A] hover:bg-brand-light"
                     : "border border-border text-foreground hover:border-foreground"
@@ -78,19 +83,41 @@ export function ProjectDetail({ project, adjacent }: ProjectDetailProps) {
           </div>
         </div>
 
-        <div className="relative hidden min-h-[28rem] items-center justify-center md:flex">
+        <div
+          className={`relative items-center justify-center ${
+            heroScreenshot ? "flex min-h-[15rem] md:min-h-[28rem]" : "hidden min-h-[28rem] md:flex"
+          }`}
+        >
           <div className="absolute h-56 w-72 rounded-full bg-brand/20 blur-3xl" aria-hidden="true" />
           {heroScreenshot && typeof heroScreenshot !== "string" ? (
-            <div className="relative h-[34rem] w-[16rem] rotate-[-3deg] overflow-hidden rounded-[2.2rem] border-[10px] border-[#111] bg-[#111] shadow-[0_42px_90px_rgba(0,0,0,0.22)]">
-              <Image
-                src={heroScreenshot.src}
-                alt={heroScreenshot.alt}
-                width={heroScreenshot.width}
-                height={heroScreenshot.height}
-                priority
-                className="h-full w-full object-cover"
-              />
-            </div>
+            heroIsPortrait ? (
+              <div className="relative h-[24rem] w-[11rem] rotate-[-3deg] overflow-hidden rounded-[1.65rem] border-[7px] border-[#111] bg-[#111] shadow-[0_42px_90px_rgba(0,0,0,0.22)] md:h-[34rem] md:w-[16rem] md:rounded-[2.2rem] md:border-[10px]">
+                <Image
+                  src={heroScreenshot.src}
+                  alt={heroScreenshot.alt}
+                  width={heroScreenshot.width}
+                  height={heroScreenshot.height}
+                  priority
+                  sizes="(min-width: 768px) 16rem, 11rem"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ) : (
+              <figure className="relative w-full max-w-[42rem] rotate-[-1.5deg] overflow-hidden rounded-[1.25rem] border-[6px] border-card bg-card shadow-[0_36px_80px_rgba(74,50,10,0.18)] md:rounded-[1.75rem] md:border-[8px]">
+                <Image
+                  src={heroScreenshot.src}
+                  alt={heroScreenshot.alt}
+                  width={heroScreenshot.width}
+                  height={heroScreenshot.height}
+                  priority
+                  sizes="(min-width: 768px) 42vw, calc(100vw - 2.5rem)"
+                  className="h-auto w-full object-cover"
+                />
+                <figcaption className="border-t border-border bg-card px-4 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground md:px-5">
+                  {heroScreenshot.label}
+                </figcaption>
+              </figure>
+            )
           ) : (
             <div className="relative h-80 w-[31rem] rotate-[-3deg] overflow-hidden rounded-2xl border border-[#ffffff22] bg-[#111] shadow-[0_42px_90px_rgba(0,0,0,0.22)]">
               <div className="flex h-12 items-center gap-2 bg-[#151515] px-5">
@@ -135,12 +162,13 @@ export function ProjectDetail({ project, adjacent }: ProjectDetailProps) {
         </div>
       </section>
 
-      {project.screenshots.length > 0 ? (
+      {galleryScreenshots.length > 0 ? (
         <section className="border-y border-border bg-card/30 px-5 py-14 md:px-12 md:py-24 lg:px-20">
           <p className="mb-8 text-[11px] font-black uppercase tracking-[0.35em] text-muted-foreground">Screenshots</p>
-          <div className="grid gap-5 md:grid-cols-3">
-            {project.screenshots.map((screenshot, index) => {
+          <div className={`grid gap-5 ${galleryScreenshots.length === 1 ? "mx-auto max-w-6xl" : "md:grid-cols-3"}`}>
+            {galleryScreenshots.map((screenshot, index) => {
               const label = typeof screenshot === "string" ? screenshot : screenshot.label;
+              const isPortrait = typeof screenshot !== "string" && screenshot.height > screenshot.width;
 
               return (
                 <div key={label} className="overflow-hidden rounded-[1.35rem] border border-border bg-background p-3 shadow-soft md:rounded-[2rem] md:p-4">
@@ -155,17 +183,26 @@ export function ProjectDetail({ project, adjacent }: ProjectDetailProps) {
                       </div>
                     </div>
                   ) : (
-                    <div className="relative aspect-[600/1299] overflow-hidden rounded-[1rem] bg-[#111] md:rounded-[1.45rem]">
-                      <Image
-                        src={screenshot.src}
-                        alt={screenshot.alt}
-                        width={screenshot.width}
-                        height={screenshot.height}
-                        loading="lazy"
-                        sizes="(min-width: 768px) 33vw, 100vw"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
+                    <figure>
+                      <div
+                        className={`relative overflow-hidden rounded-[1rem] bg-[#111] md:rounded-[1.45rem] ${
+                          isPortrait ? "aspect-[600/1299]" : "aspect-[4/3]"
+                        }`}
+                      >
+                        <Image
+                          src={screenshot.src}
+                          alt={screenshot.alt}
+                          width={screenshot.width}
+                          height={screenshot.height}
+                          loading="lazy"
+                          sizes={galleryScreenshots.length === 1 ? "(min-width: 1280px) 72rem, 100vw" : "(min-width: 768px) 33vw, 100vw"}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <figcaption className="px-2 pb-1 pt-4 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+                        {label}
+                      </figcaption>
+                    </figure>
                   )}
                 </div>
               );
@@ -177,9 +214,12 @@ export function ProjectDetail({ project, adjacent }: ProjectDetailProps) {
       {project.results?.length ? (
         <section className="px-5 py-16 md:px-12 md:py-28 lg:px-20">
           <p className="mb-8 text-[11px] font-black uppercase tracking-[0.35em] text-muted-foreground">Results</p>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid border-t border-border md:grid-cols-[1.15fr_0.7fr_1.35fr]">
             {project.results.map((result) => (
-              <div key={result.label} className="rounded-2xl border border-border p-6 md:rounded-3xl md:p-8">
+              <div
+                key={result.label}
+                className="border-b border-border py-7 last:border-b-0 md:border-b-0 md:border-r md:px-8 md:py-10 md:first:pl-0 md:last:border-r-0 md:last:pr-0"
+              >
                 <p className="text-4xl font-black tracking-tight text-foreground md:text-7xl">{result.value}</p>
                 <p className="mt-4 text-sm font-black uppercase tracking-widest text-muted-foreground">{result.label}</p>
               </div>

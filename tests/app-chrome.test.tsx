@@ -10,16 +10,8 @@ vi.mock("next/navigation", () => ({
   usePathname: () => pathname.value,
 }));
 
-vi.mock("@/components/layout/Preloader", () => ({
-  Preloader: () => null,
-}));
-
 vi.mock("@/components/layout/SiteHeader", () => ({
   SiteHeader: () => null,
-}));
-
-vi.mock("@/components/layout/SmoothCursor", () => ({
-  SmoothCursor: () => null,
 }));
 
 vi.mock("@/components/layout/SmoothScroll", () => ({

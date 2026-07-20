@@ -16,7 +16,8 @@ import {
   siSpringboot,
   siTerraform,
 } from "simple-icons";
-import { Cloud } from "lucide-react";
+import { Cloud, Pause, Play } from "lucide-react";
+import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { portfolio } from "@/lib/portfolio-data";
 
@@ -88,6 +89,7 @@ function TechnologyIcon({ technology }: { technology: string }) {
 
 export function About() {
   const technologyTrack = [...portfolio.technologies, ...portfolio.technologies];
+  const [isMarqueePaused, setIsMarqueePaused] = useState(false);
   const { text } = useLanguage();
 
   return (
@@ -112,15 +114,34 @@ export function About() {
 
       <div className="mt-40">
         <div className="mx-auto max-w-[90rem] px-6 md:px-12 lg:px-20">
-          <p className="mb-8 text-[11px] font-medium uppercase tracking-[0.45em] text-muted-foreground/70">
-            Technologies
-          </p>
+          <div className="mb-8 flex items-center justify-between gap-4">
+            <p className="text-[11px] font-medium uppercase tracking-[0.45em] text-muted-foreground/70">
+              Technologies
+            </p>
+            <button
+              type="button"
+              aria-pressed={isMarqueePaused}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-[10px] font-black uppercase tracking-[0.22em] text-muted-foreground transition-colors duration-200 ease-out hover:border-brand hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:hidden"
+              onClick={() => setIsMarqueePaused((paused) => !paused)}
+            >
+              {isMarqueePaused ? (
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              {isMarqueePaused ? "Play" : "Pause"}
+            </button>
+          </div>
         </div>
         <div className="overflow-hidden">
-          <div className="animate-tech-marquee flex w-max items-center gap-14 px-6 md:px-12">
+          <div
+            className="animate-tech-marquee flex w-max items-center gap-14 px-6 md:px-12"
+            style={{ animationPlayState: isMarqueePaused ? "paused" : "running" }}
+          >
             {technologyTrack.map((technology, index) => (
               <span
                 key={`${technology}-${index}`}
+                aria-hidden={index >= portfolio.technologies.length}
                 className="inline-flex min-w-max items-center gap-3 text-sm font-black text-muted-foreground"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-background/70 text-foreground shadow-soft">
